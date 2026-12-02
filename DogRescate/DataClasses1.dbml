@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="db79157" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=db79157.public.databaseasp.net;Initial Catalog=db79157;User ID=db79157" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="db79157ConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Usuarios" Member="Usuarios">
+    <Type Name="Usuarios">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NombreCompleto" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Dni" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Usuario" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Contrasena" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="FotoRuta" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="Rol" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="VectorFacial" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolicitudesAdopcion" Member="SolicitudesAdopcion">
+    <Type Name="SolicitudesAdopcion">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CodigoSolicitud" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="DniSolicitante" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="NombreAdoptante" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="UsuarioAdoptante" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CorreoElectronico" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="Telefono" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="CodigoMascota" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="NombreMascota" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoVivienda" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="HorasSolo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="TieneOtrasMascotas" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Motivacion" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="IdentidadVerificada" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ContratoFirmado" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ObservacionAccion" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="SolicitudesAdopcion_Adopciones" Member="Adopciones" ThisKey="Id" OtherKey="SolicitudId" Type="Adopciones" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Adopciones" Member="Adopciones">
+    <Type Name="Adopciones">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MascotaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CodigoAdopcion" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaAdopcion" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="FechaFinSeguimiento" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="CompromisoAceptado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="EstadoSeguimiento" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="PdfConstanciaRuta" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="Adopciones_SeguimientosAdopcion" Member="SeguimientosAdopcion" ThisKey="Id" OtherKey="AdopcionId" Type="SeguimientosAdopcion" />
+      <Association Name="SolicitudesAdopcion_Adopciones" Member="SolicitudesAdopcion" ThisKey="SolicitudId" OtherKey="Id" Type="SolicitudesAdopcion" IsForeignKey="true" />
+      <Association Name="Mascotas_Adopciones" Member="Mascotas" ThisKey="MascotaId" OtherKey="ID" Type="Mascotas" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HistorialMedico" Member="HistorialMedico">
+    <Type Name="HistorialMedico">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MascotaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoAtencion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+      <Column Name="Veterinario" Type="System.String" DbType="NVarChar(120)" CanBeNull="true" />
+      <Column Name="EstadoSalud" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaAtencion" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ProximaCita" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="Mascotas_HistorialMedico" Member="Mascotas" ThisKey="MascotaId" OtherKey="ID" Type="Mascotas" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Mascotas" Member="Mascotas">
+    <Type Name="Mascotas">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Foto" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Raza" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Edad" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Tamano" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Energia" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="Mascotas_Adopciones" Member="Adopciones" ThisKey="ID" OtherKey="MascotaId" Type="Adopciones" />
+      <Association Name="Mascotas_HistorialMedico" Member="HistorialMedico" ThisKey="ID" OtherKey="MascotaId" Type="HistorialMedico" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SeguimientosAdopcion" Member="SeguimientosAdopcion">
+    <Type Name="SeguimientosAdopcion">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AdopcionId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FechaEnvio" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="Testimonio" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="FotoRuta" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="EstadoRevision" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ObservacionAdmin" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="Adopciones_SeguimientosAdopcion" Member="Adopciones" ThisKey="AdopcionId" OtherKey="Id" Type="Adopciones" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolicitudesRescate" Member="SolicitudesRescate">
+    <Type Name="SolicitudesRescate">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NombreReportante" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Ubicacion" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="Distrito" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="CantidadPerros" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Tamano" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CondicionAnimal" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime2(0) NOT NULL" CanBeNull="false" />
+      <Column Name="Prioridad" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Responsable" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Raza" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="EdadAproximada" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Genero" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Foto" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </Type>
+  </Table>
+</Database>

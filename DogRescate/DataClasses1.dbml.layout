@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11.5, 8.5" name="DataClasses1">
+  <DataContextMoniker Name="/DataClasses1DataContext" />
+  <nestedChildShapes>
+    <classShape Id="c73cd0a4-3f19-409d-9a97-d97670c85cb6" absoluteBounds="0.75, 0.5, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DataClasses1DataContext/Usuarios" />
+      <nestedChildShapes>
+        <elementListCompartment Id="96d4cbf5-0c70-43d3-9ffd-fda04c79293c" absoluteBounds="0.76500000000000012, 0.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d53776f2-2f4c-47a7-a3e3-9cca3bae4420" absoluteBounds="5.875, 3.375, 2, 4.2708154296875">
+      <DataClassMoniker Name="/DataClasses1DataContext/SolicitudesAdopcion" />
+      <nestedChildShapes>
+        <elementListCompartment Id="07067580-65eb-4de6-97d5-99c5c9a5e749" absoluteBounds="5.89, 3.835, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5a3db28a-880f-4ad1-920e-2c64ba647ad4" absoluteBounds="0.75, 3.625, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DataClasses1DataContext/Adopciones" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d9bfaf50-5065-4f27-b74b-76cde7271415" absoluteBounds="0.76500000000000012, 4.085, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.875 : 4.53125); (2.75 : 4.53125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/SolicitudesAdopcion/SolicitudesAdopcion_Adopciones" />
+      <nodes>
+        <classShapeMoniker Id="d53776f2-2f4c-47a7-a3e3-9cca3bae4420" />
+        <classShapeMoniker Id="5a3db28a-880f-4ad1-920e-2c64ba647ad4" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="be062b33-0c12-4478-bc5b-d6ce908d4a06" absoluteBounds="5.875, 0.625, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DataClasses1DataContext/HistorialMedico" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b74f26eb-5c8a-419e-8e19-99218dfd50cc" absoluteBounds="5.89, 1.085, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1b444a3b-1c51-40aa-85b7-9255f43a5823" absoluteBounds="3.25, 0.5, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DataClasses1DataContext/Mascotas" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9ab77c67-bb8c-4cd5-987b-aa6ac892da86" absoluteBounds="3.2649999999999997, 0.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.25 : 3.0401025390625); (2.75 : 3.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/Mascotas/Mascotas_Adopciones" />
+      <nodes>
+        <classShapeMoniker Id="1b444a3b-1c51-40aa-85b7-9255f43a5823" />
+        <classShapeMoniker Id="5a3db28a-880f-4ad1-920e-2c64ba647ad4" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.25 : 1.83255126953125); (5.875 : 1.83255126953125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/Mascotas/Mascotas_HistorialMedico" />
+      <nodes>
+        <classShapeMoniker Id="1b444a3b-1c51-40aa-85b7-9255f43a5823" />
+        <classShapeMoniker Id="be062b33-0c12-4478-bc5b-d6ce908d4a06" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="58eb16ca-13a3-4fd7-946a-b2defdb1bcdc" absoluteBounds="3.375, 5.5, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/DataClasses1DataContext/SeguimientosAdopcion" />
+      <nestedChildShapes>
+        <elementListCompartment Id="49aeb5d1-78b7-48b2-b6fc-8c59c134b8d6" absoluteBounds="3.39, 5.9600000000000009, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 5.83255126953125); (3.375 : 5.83255126953125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/Adopciones/Adopciones_SeguimientosAdopcion" />
+      <nodes>
+        <classShapeMoniker Id="5a3db28a-880f-4ad1-920e-2c64ba647ad4" />
+        <classShapeMoniker Id="58eb16ca-13a3-4fd7-946a-b2defdb1bcdc" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="f61f5d08-1c8c-464e-97d6-1fd00c0bbbff" absoluteBounds="9.25, 2.5, 2, 4.2708154296875">
+      <DataClassMoniker Name="/DataClasses1DataContext/SolicitudesRescate" />
+      <nestedChildShapes>
+        <elementListCompartment Id="39cd764a-69d8-4f9b-8aad-9f8e5ba79175" absoluteBounds="9.265, 2.96, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

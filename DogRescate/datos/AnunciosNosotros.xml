@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Advertisements>
+
+	<Ad>
+		<ImageUrl>~/img/SobreNosotros.jpg</ImageUrl>
+		<NavigateUrl>~/Mascotas.aspx</NavigateUrl>
+		<AlternateText>Dog Rescate</AlternateText>
+		<Keyword>nosotros</Keyword>
+		<Impressions>100</Impressions>
+	</Ad>
+
+    <Ad>
+        <ImageUrl>~/img/voluntaria.jpeg</ImageUrl>
+        <NavigateUrl>~/contacto.aspx</NavigateUrl>
+        <AlternateText>Voluntaria abrazando a dos perros rescatados</AlternateText>
+        <Keyword>nosotros</Keyword>
+        <Impressions>100</Impressions>
+      </Ad>
+
+      <Ad>
+        <ImageUrl>~/img/perrosjuntos.jpg</ImageUrl>
+        <NavigateUrl>~/Mascotas.aspx</NavigateUrl>
+        <AlternateText>Dos perros jugando al atardecer</AlternateText>
+        <Keyword>nosotros</Keyword>
+        <Impressions>100</Impressions>
+      </Ad>
+</Advertisements>
